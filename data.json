@@ -8,7 +8,7 @@
   },
   "assumptions": {
     "inflMensual": 1.8,
-    "inflFuente": "REM del BCRA publicado el 05/11/2026, diciembre",
+    "inflFuente": "REM del BCRA publicado el 04/12/2026, enero",
     "reinvTna": 23.5625
   },
   "cer": {
