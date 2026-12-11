@@ -106,16 +106,16 @@ export function baNow(date = new Date()) {
 }
 
 /**
- * Reloj de la rueda: GitHub puede demorar la corrida programada horas, y una que cae entre las 00:00 y las 05:59
+ * Reloj de la rueda: GitHub puede demorar la corrida programada horas, y una que cae entre las 00:00 y las 09:59
  * de Buenos Aires sigue siendo el cierre del día calendario anterior (fecha de ayer, hora + 24).
  */
 function closeClock(now) {
   const { date, hour } = baNow(now);
-  if (hour >= 6) return { date, hour };
-  return { date: baNow(new Date(now.getTime() - 6 * 3600 * 1000)).date, hour: hour + 24 };
+  if (hour >= 10) return { date, hour };
+  return { date: baNow(new Date(now.getTime() - 10 * 3600 * 1000)).date, hour: hour + 24 };
 }
 
-/** True si el mercado ya cerró en un día hábil (17:00 de Buenos Aires en adelante, hasta las 05:59 del día siguiente). */
+/** True si el mercado ya cerró en un día hábil (17:00 de Buenos Aires en adelante, hasta las 09:59 del día siguiente (el mercado abre a las 11:00)). */
 export function marketClosedToday(now, holidays) {
   const { date, hour } = closeClock(now);
   return hour >= 17 && isBusinessDay(date, holidays);
