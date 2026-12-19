@@ -59,6 +59,12 @@ test('fechas: corrida demorada pasada la medianoche cuenta como el cierre del d�
   assert.equal(marketClosedToday(now, holSet), true);
   assert.deepEqual(computeDates(now, holSet), { generated: '2026-11-10', asOf: '2026-11-09', settle: '2026-11-10' });
 });
+test('fechas: corrida demorada hasta media mañana (06:26) sigue siendo el cierre de ayer', () => {
+  const now = new Date('2026-12-10T09:26:00Z'); // jueves 06:26 en Buenos Aires (cierre del miércoles 09/12)
+  assert.equal(marketClosedToday(now, holSet), true);
+  assert.equal(computeDates(now, holSet).asOf, '2026-12-09');
+  assert.equal(marketClosedToday(new Date('2026-12-10T13:00:00Z'), holSet), false); // 10:00, ya abre el mercado
+});
 test('fechas: de madrugada tras un día no hábil no hay cierre', () => {
   assert.equal(marketClosedToday(new Date('2026-10-11T03:30:00Z'), holSet), false); // domingo 00:30
   assert.equal(marketClosedToday(new Date('2026-10-13T03:30:00Z'), holSet), false); // martes 00:30, lunes 12/10 feriado
