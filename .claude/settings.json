@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X PUT repos/DNAngeluS/curvar/pulls/*/merge *)",
+      "Bash(gh api -X POST repos/DNAngeluS/curvar/actions/workflows/update.yml/dispatches *)"
+    ]
+  }
+}
