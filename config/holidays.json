@@ -8,6 +8,7 @@
   ],
   "pendiente": "Confirmar con decreto oficial (Boletín Oficial / argentina.gob.ar) los feriados trasladables de junio a noviembre de 2027 y cualquier día no laborable con fines turísticos de 2027, y cargarlos antes de la fecha de coverageThrough.",
   "_historico": "Desde 2025-11-21 se incluyen feriados ya pasados: el script los usa para verificar que emiCerDate esté 10 días hábiles antes de emiIssue. data.json.feriados solo publica los de los últimos 30 días.",
+  "_agregado_2026-12-31": "2026-12-31: BYMA y Caja de Valores no operan ni liquidan (calendario bursátil de BYMA, https://www.byma.com.ar/en/market/calendario-bursatil; confirmado por Bloomberg Línea y Examedia). No es feriado nacional pero cierra el mercado, por eso el script lo trata como no hábil (settle del cierre del 30/12 = 04/01/2027).",
   "_agregados_2026-10-08": "Feriados pasados y 2027-03-25 tomados del calendario del artefacto (Infobae / La Capital). 2026-12-07 contrastado con argentina.travel (día no laborable con fines turísticos). Pendiente confirmar con decreto oficial.",
   "dates": [
     "2025-11-21",
@@ -33,6 +34,7 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-25",
+    "2026-12-31",
     "2027-01-01",
     "2027-02-08",
     "2027-02-09",
